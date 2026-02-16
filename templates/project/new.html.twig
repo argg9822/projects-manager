@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = 'Crear proyecto' %}
+{% set form_action = path('app_project_create') %}
+{% set submit_label = 'Guardar' %}
+
+{% block main %}
+    {% include 'project/_form.html.twig' %}
+{% endblock %}
+    
+
+
+

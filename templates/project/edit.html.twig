@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = 'Editar proyecto' %}
+{% set form_action = path('app_project_update', {project: project.id}) %}
+{% set submit_label = 'Guardar cambios' %}
+
+{% block main %}
+    {% include 'project/_form.html.twig' %}
+{% endblock %}

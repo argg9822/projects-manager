@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+<div class="flex-1 flex flex-col p-6 space-y-6 bg-gray-100 min-h-screen">
+
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-800">
+                Tareas del proyecto {{ project_title }}
+            </h1>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="{{ path('app_home') }}" class="text-sm text-indigo-600 hover:underline">
+                <i class="fa-solid fa-angles-left"></i> Volver
+            </a>
+
+            <a href="{{ path('app_project_tasks_new', {'id': project_id}) }}" class="text-sm bg-indigo-600 text-white px-3 py-2 rounded-md hover:bg-indigo-700">
+                <i class="fa-solid fa-plus"></i> Nueva tarea
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+
+            <thead class="bg-gray-50">
+                <tr class="text-left text-sm font-medium text-gray-600">
+                    <th class="px-6 py-4">Asunto / descripción</th>
+                    <th class="px-6 py-4">Asignado a</th>
+                    <th class="px-6 py-4">Fecha creación</th>
+                    <th class="px-6 py-4 text-right">Estado</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                {% for task in tasksList %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-gray-800">
+                        {{ task.name | default('')}}
+                        <p class="text-sm text-gray-500">{{ task.description }}</p>
+                    </td>
+                    <td class="px-6 py-4">{{ task.assignedTo.name }}</td>
+                    <td class="px-6 py-4">{{ task.createdAt|date('d/m/Y') }}</td>
+                    <td class="px-6 py-4 text-right">
+                        <select class="rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option {{ task.status == 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option {{ task.status == 'En progreso' ? 'selected' : '' }}>En progreso</option>
+                            <option {{ task.status == 'Completada' ? 'selected' : '' }}>Completada</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

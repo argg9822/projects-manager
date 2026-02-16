@@ -1,0 +1,146 @@
+<div class="flex-1 flex flex-col p-6 space-y-6">
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+        {% for message in app.flashes('error') %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+                <strong class="font-bold">Error!</strong>
+                <span class="block sm:inline">{{ message }}</span>
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('success') %}
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                <strong class="font-bold">Éxito!</strong>
+                <span class="block sm:inline">{{ message }}</span>
+            </div>
+        {% endfor %}
+
+        <form action="{{ form_action }}" class="p-6 space-y-6" method="POST">
+            <div class="grid sm:grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Nombre del proyecto
+                    </label>
+                    <input
+                        type="text"
+                        class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        name="title"
+                        placeholder="Nombre del proyecto"
+                        value="{{ project.title | default('') }}"
+                    >
+                </div>
+
+                <div class="col-span-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2" for="hourlyRate">
+                        Tarifa por hora
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-dollar-sign text-gray-500 "></i>
+                        </span>
+                        <input
+                            type="number"
+                            class="w-full rounded-md border border-gray-300 px-8 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                            name="hourlyRate"
+                            id="hourlyRate"
+                            placeholder="Tarifa por hora"
+                            step="0.01"
+                            value="{{ project and project.projectMembers|length > 0 ? project.projectMembers[0].hourlyRate : '' }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-span-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2" for="estimatedTime">
+                        Tiempo estimado (h)
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-clock text-gray-500 "></i>
+                        </span>
+                        <input
+                            type="number"
+                            class="w-full rounded-md border border-gray-300 px-8 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                            name="estimatedTime"
+                            id="estimatedTime"
+                            placeholder="Tiempo estimado"
+                            step="0.1"
+                            value="{{ project ? project.estimatedTime : '' }}"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Descripción
+                </label>
+                <textarea
+                    rows="4"
+                    class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Descripción del proyecto"
+                    name="description"
+                >{{ project.description | default('') }}</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Fecha inicio
+                    </label>
+                    <input
+                        type="date"
+                        class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        value="{{ project ? project.startDate|date('Y-m-d') : '' }}"
+                        name="startDate"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Fecha fin
+                    </label>
+                    <input
+                        type="date"
+                        class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        value="{{ project ? project.endDate|date('Y-m-d') : '' }}"
+                        name="endDate"
+                    >
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"> Estado </label>
+                    <select class="w-full rounded-md border border-gray-300 px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="status">
+                        <option {{ (project and project.status == 'Pendiente') ? 'selected' : '' }}>Pendiente</option>
+                        <option {{ (project and project.status == 'En progreso') ? 'selected' : '' }}>En progreso</option>
+                        <option {{ (project and project.status == 'Finalizado') ? 'selected' : '' }}>Finalizado</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Prioridad
+                    </label>
+                    <select class="w-full rounded-md border border-gray-300 px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="priority">
+                        <option {{ project and project.priority == 'Baja' ? 'selected' : '' }}>Baja</option>
+                        <option {{ project and project.priority == 'Media' ? 'selected' : '' }}>Media</option>
+                        <option {{ project and project.priority == 'Alta' ? 'selected' : '' }}>Alta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                <a href="{{ path('app_home') }}" type="button" class="px-5 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100 transition">
+                    <i class="fa-solid fa-angles-left"></i> Volver
+                </a>
+
+                {% if project and project.projectMembers and project.projectMembers[0].members.id == app.user.id or submit_label == 'Guardar' %}
+                <button type="submit" class="cursor-pointer px-5 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                    {{ submit_label }}
+                </button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
